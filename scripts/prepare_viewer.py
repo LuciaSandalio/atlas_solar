@@ -164,6 +164,9 @@ def main():
     # 5. Definición de Capas y Generación de Overlays PNG
     print("\n🎨 Generando overlays PNG para el visor interactivo...")
 
+    dhi_mean = float(df_multi.loc[prov_mask, 'dhi_anual_kwh_m2'].mean())
+    cv_mean = float(df_multi.loc[prov_mask, 'cv_interanual_pct'].mean())
+
     layers_def = [
         # --- RECURSO SOLAR MULTIANUAL ---
         {
@@ -174,8 +177,9 @@ def main():
             "unit": "kWh/m²·año",
             "values": df_multi['ghi_anual_kwh_m2'].values,
             "cmap": "inferno",
-            "fixed_range": (1650.0, 2055.0),
+            "fixed_range": (1620.0, 1965.0),
             "format": ".0f",
+            "tif_rel": "01_recurso_solar_multianual/cordoba_ghi_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Irradiación solar global incidente acumulada sobre plano horizontal en base anual."
         },
         {
@@ -186,8 +190,9 @@ def main():
             "unit": "kWh/m²·año",
             "values": df_multi['dni_anual_kwh_m2'].values,
             "cmap": "inferno",
-            "fixed_range": (1400.0, 2280.0),
+            "fixed_range": (1250.0, 2040.0),
             "format": ".0f",
+            "tif_rel": "01_recurso_solar_multianual/cordoba_dni_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Energía solar directa perpendicular al haz; recurso crítico para seguidores y concentración solar."
         },
         {
@@ -198,9 +203,10 @@ def main():
             "unit": "kWh/m²·año",
             "values": df_multi['dhi_anual_kwh_m2'].values,
             "cmap": "cividis",
-            "fixed_range": (565.0, 910.0),
+            "fixed_range": (615.0, 936.0),
             "format": ".0f",
-            "desc": "Irradiación solar difusa dispersada por la atmósfera y cobertura nubosa (Media Prov: 604,9 kWh/m²·a)."
+            "tif_rel": "01_recurso_solar_multianual/cordoba_dhi_anual_medio_2020_2025_2km_cog.tif",
+            "desc": f"Irradiación solar difusa dispersada por la atmósfera y cobertura nubosa (Media Prov: {dhi_mean:.1f} kWh/m²·a)."
         },
         {
             "id": "psh",
@@ -210,8 +216,9 @@ def main():
             "unit": "HSP/día",
             "values": df_multi['psh_anual_hsp_dia'].values,
             "cmap": "inferno",
-            "fixed_range": (4.50, 5.65),
+            "fixed_range": (4.40, 5.38),
             "format": ".2f",
+            "tif_rel": "01_recurso_solar_multianual/cordoba_psh_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Horas sol pico equivalentes diarias a 1000 W/m² (HSP/día = GHI anual / 365.25)."
         },
         # --- POTENCIAL FOTOVOLTAICO ---
@@ -223,8 +230,9 @@ def main():
             "unit": "kWh/m²·año",
             "values": df_multi['poa_fijo_anual_kwh_m2'].values,
             "cmap": "plasma",
-            "fixed_range": (1700.0, 2210.0),
+            "fixed_range": (1750.0, 2205.0),
             "format": ".0f",
+            "tif_rel": "02_potencial_fotovoltaico_multianual/cordoba_poa_fijo_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Irradiación total incidente sobre plano inclinado fijo a 30° orientado al Norte ecuatorial."
         },
         {
@@ -235,8 +243,9 @@ def main():
             "unit": "kWh/m²·año",
             "values": df_multi['poa_tracker_anual_kwh_m2'].values,
             "cmap": "plasma",
-            "fixed_range": (2050.0, 2700.0),
+            "fixed_range": (1900.0, 2525.0),
             "format": ".0f",
+            "tif_rel": "02_potencial_fotovoltaico_multianual/cordoba_poa_tracker_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Irradiación total incidente sobre seguidor a 1 eje horizontal N-S con algoritmo de backtracking."
         },
         {
@@ -249,6 +258,7 @@ def main():
             "cmap": "viridis",
             "fixed_range": (1450.0, 1795.0),
             "format": ".0f",
+            "tif_rel": "02_potencial_fotovoltaico_multianual/cordoba_yf_fijo_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Generación eléctrica neta en corriente alterna inyectada a la red por kWp instalado en plano fijo."
         },
         {
@@ -259,8 +269,9 @@ def main():
             "unit": "kWh/kWp·año",
             "values": df_multi['yf_tracker_kwh_kwp'].values,
             "cmap": "viridis",
-            "fixed_range": (1750.0, 2170.0),
+            "fixed_range": (1550.0, 2035.0),
             "format": ".0f",
+            "tif_rel": "02_potencial_fotovoltaico_multianual/cordoba_yf_tracker_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Generación eléctrica neta inyectada con sistema de seguimiento solar horizontal en 1 eje."
         },
         {
@@ -273,6 +284,7 @@ def main():
             "cmap": "viridis",
             "fixed_range": (16.5, 20.5),
             "format": ".1f",
+            "tif_rel": "02_potencial_fotovoltaico_multianual/cordoba_cf_fijo_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Factor de planta anual equivalente para sistemas en plano fijo (CF = Yf / 8760 h)."
         },
         {
@@ -283,8 +295,9 @@ def main():
             "unit": "%",
             "values": df_multi['cf_tracker_pct'].values,
             "cmap": "viridis",
-            "fixed_range": (20.0, 24.8),
+            "fixed_range": (17.5, 23.3),
             "format": ".1f",
+            "tif_rel": "02_potencial_fotovoltaico_multianual/cordoba_cf_tracker_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Factor de planta anual para parques fotovoltaicos con seguidores solares en 1 eje."
         },
         {
@@ -295,8 +308,9 @@ def main():
             "unit": "%",
             "values": df_multi['ganancia_tracker_pct'].values,
             "cmap": "RdYlGn",
-            "fixed_range": (14.4, 23.4),
+            "fixed_range": (7.75, 15.30),
             "format": ".2f",
+            "tif_rel": "02_potencial_fotovoltaico_multianual/cordoba_ganancia_tracker_anual_medio_2020_2025_2km_cog.tif",
             "desc": "Incremento porcentual de generación eléctrica de seguidor a 1 eje respecto a estructura fija."
         },
         # --- REGIONALIZACIÓN SOLAR (PALETA OFICIAL INFORMES: R0 AZUL, R1 NARANJA, R2 VERDE) ---
@@ -308,6 +322,7 @@ def main():
             "unit": "Zonas",
             "values": df_multi['region'].values.astype(float),
             "is_categorical": True,
+            "tif_rel": "06_regionalizacion_y_zonas_homogeneas/cordoba_regiones_solares_k3_2km_cog.tif",
             "desc": "Zonas solares: R0=Sierras Altas (Azul), R1=Transición/Piedemonte (Naranja), R2=Llanura Pampeana (Verde)."
         },
         # --- DIAGNÓSTICOS Y ESTABILIDAD ---
@@ -319,9 +334,10 @@ def main():
             "unit": "%",
             "values": df_multi['cv_interanual_pct'].values,
             "cmap": "YlOrRd",
-            "fixed_range": (0.5, 4.5),
+            "fixed_range": (0.34, 4.5),
             "format": ".1f",
-            "desc": "Coeficiente de variación interanual sexenal (Media Prov: 2,14%)."
+            "tif_rel": "05_variabilidad_y_convergencia/cordoba_cv_interanual_2020_2025_2km_cog.tif",
+            "desc": f"Coeficiente de variación interanual sexenal (Media Prov: {cv_mean:.2f}%)."
         },
         {
             "id": "delta_2",
@@ -333,6 +349,7 @@ def main():
             "cmap": "RdBu_r",
             "fixed_range": (-3.0, 3.0),
             "format": ".2f",
+            "tif_rel": "05_variabilidad_y_convergencia/cordoba_delta_2_pct_2km_cog.tif",
             "desc": "Variación porcentual acumulada al pasar de 1 a 2 años de análisis (2020 a 2021)."
         },
         {
@@ -345,6 +362,7 @@ def main():
             "cmap": "RdBu_r",
             "fixed_range": (-3.0, 3.0),
             "format": ".2f",
+            "tif_rel": "05_variabilidad_y_convergencia/cordoba_delta_3_pct_2km_cog.tif",
             "desc": "Variación porcentual acumulada al incorporar el tercer año (2022)."
         },
         {
@@ -357,6 +375,7 @@ def main():
             "cmap": "RdBu_r",
             "fixed_range": (-1.5, 1.5),
             "format": ".2f",
+            "tif_rel": "05_variabilidad_y_convergencia/cordoba_delta_6_pct_2km_cog.tif",
             "desc": f"Variación porcentual acumulada al incorporar el año 2025 (|Delta_6| media = {float(np.abs(df_multi.loc[df_multi['in_province'], 'delta_6_pct']).mean()):.2f}%)."
         }
     ]
@@ -467,6 +486,8 @@ def main():
             "format": l_cfg.get("format", ".1f"),
             "png_overlay": f"overlays/{l_cfg['aliases'][0]}.png",
             "grid_data_url": f"data/grids/{l_cfg['id']}.json",
+            "tif_url": f"../data/ready/maps_geotiff/{l_cfg['tif_rel']}",
+            "tif_file": Path(l_cfg["tif_rel"]).name,
             "stats": {
                 "min": v_min, "max": v_max, "mean": v_mean, "std": v_std,
                 "p10": v_p10, "p50": v_p50, "p90": v_p90,

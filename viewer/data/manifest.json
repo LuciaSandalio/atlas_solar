@@ -29,6 +29,8 @@
       "format": ".0f",
       "png_overlay": "overlays/ghi_2020_2025.png",
       "grid_data_url": "data/grids/ghi.json",
+      "tif_url": "../data/ready/maps_geotiff/01_recurso_solar_multianual/cordoba_ghi_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_ghi_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 1178.0596923828125,
         "max": 1962.8992919921875,
@@ -67,14 +69,14 @@
           "#fcffa4"
         ],
         "labels": [
-          "1650",
-          "1751",
-          "1852",
-          "1954",
-          "2055"
+          "1620",
+          "1706",
+          "1792",
+          "1879",
+          "1965"
         ],
-        "norm_min": 1650.0,
-        "norm_max": 2055.0,
+        "norm_min": 1620.0,
+        "norm_max": 1965.0,
         "is_categorical": false
       },
       "histogram": {
@@ -134,6 +136,8 @@
       "format": ".0f",
       "png_overlay": "overlays/dni_2020_2025.png",
       "grid_data_url": "data/grids/dni.json",
+      "tif_url": "../data/ready/maps_geotiff/01_recurso_solar_multianual/cordoba_dni_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_dni_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 428.1793212890625,
         "max": 2038.1728515625,
@@ -172,14 +176,14 @@
           "#fcffa4"
         ],
         "labels": [
-          "1400",
-          "1620",
-          "1840",
-          "2060",
-          "2280"
+          "1250",
+          "1448",
+          "1645",
+          "1842",
+          "2040"
         ],
-        "norm_min": 1400.0,
-        "norm_max": 2280.0,
+        "norm_min": 1250.0,
+        "norm_max": 2040.0,
         "is_categorical": false
       },
       "histogram": {
@@ -235,10 +239,12 @@
       "name": "Irradiaci\u00f3n Difusa Horizontal (DHI)",
       "category": "Recursos Solares Multianuales (2020\u20132025)",
       "unit": "kWh/m\u00b2\u00b7a\u00f1o",
-      "desc": "Irradiaci\u00f3n solar difusa dispersada por la atm\u00f3sfera y cobertura nubosa (Media Prov: 604,9 kWh/m\u00b2\u00b7a).",
+      "desc": "Irradiaci\u00f3n solar difusa dispersada por la atm\u00f3sfera y cobertura nubosa (Media Prov: 665.1 kWh/m\u00b2\u00b7a).",
       "format": ".0f",
       "png_overlay": "overlays/dhi_2020_2025.png",
       "grid_data_url": "data/grids/dhi.json",
+      "tif_url": "../data/ready/maps_geotiff/01_recurso_solar_multianual/cordoba_dhi_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_dhi_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 616.4737548828125,
         "max": 935.9267578125,
@@ -277,14 +283,14 @@
           "#fee838"
         ],
         "labels": [
-          "565",
-          "651",
-          "738",
-          "824",
-          "910"
+          "615",
+          "695",
+          "776",
+          "856",
+          "936"
         ],
-        "norm_min": 565.0,
-        "norm_max": 910.0,
+        "norm_min": 615.0,
+        "norm_max": 936.0,
         "is_categorical": false
       },
       "histogram": {
@@ -344,6 +350,8 @@
       "format": ".2f",
       "png_overlay": "overlays/psh_2020_2025.png",
       "grid_data_url": "data/grids/psh.json",
+      "tif_url": "../data/ready/maps_geotiff/01_recurso_solar_multianual/cordoba_psh_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_psh_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 3.225351572036743,
         "max": 5.3741254806518555,
@@ -382,14 +390,14 @@
           "#fcffa4"
         ],
         "labels": [
-          "4.50",
-          "4.79",
-          "5.08",
-          "5.36",
-          "5.65"
+          "4.40",
+          "4.65",
+          "4.89",
+          "5.13",
+          "5.38"
         ],
-        "norm_min": 4.5,
-        "norm_max": 5.65,
+        "norm_min": 4.4,
+        "norm_max": 5.38,
         "is_categorical": false
       },
       "histogram": {
@@ -449,6 +457,8 @@
       "format": ".0f",
       "png_overlay": "overlays/poa_fijo_2020_2025.png",
       "grid_data_url": "data/grids/poa_fijo.json",
+      "tif_url": "../data/ready/maps_geotiff/02_potencial_fotovoltaico_multianual/cordoba_poa_fijo_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_poa_fijo_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 1157.7178955078125,
         "max": 2204.248046875,
@@ -487,14 +497,14 @@
           "#f0f921"
         ],
         "labels": [
-          "1700",
-          "1828",
-          "1955",
-          "2082",
-          "2210"
+          "1750",
+          "1864",
+          "1978",
+          "2091",
+          "2205"
         ],
-        "norm_min": 1700.0,
-        "norm_max": 2210.0,
+        "norm_min": 1750.0,
+        "norm_max": 2205.0,
         "is_categorical": false
       },
       "histogram": {
@@ -554,6 +564,8 @@
       "format": ".0f",
       "png_overlay": "overlays/poa_tracker_2020_2025.png",
       "grid_data_url": "data/grids/poa_trk.json",
+      "tif_url": "../data/ready/maps_geotiff/02_potencial_fotovoltaico_multianual/cordoba_poa_tracker_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_poa_tracker_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 1285.2603759765625,
         "max": 2524.8603515625,
@@ -592,14 +604,14 @@
           "#f0f921"
         ],
         "labels": [
-          "2050",
+          "1900",
+          "2056",
           "2212",
-          "2375",
-          "2538",
-          "2700"
+          "2369",
+          "2525"
         ],
-        "norm_min": 2050.0,
-        "norm_max": 2700.0,
+        "norm_min": 1900.0,
+        "norm_max": 2525.0,
         "is_categorical": false
       },
       "histogram": {
@@ -659,6 +671,8 @@
       "format": ".0f",
       "png_overlay": "overlays/yf_fijo_2020_2025.png",
       "grid_data_url": "data/grids/yf_fijo.json",
+      "tif_url": "../data/ready/maps_geotiff/02_potencial_fotovoltaico_multianual/cordoba_yf_fijo_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_yf_fijo_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 961.91162109375,
         "max": 1791.2637939453125,
@@ -764,6 +778,8 @@
       "format": ".0f",
       "png_overlay": "overlays/yf_tracker_2020_2025.png",
       "grid_data_url": "data/grids/yf_trk.json",
+      "tif_url": "../data/ready/maps_geotiff/02_potencial_fotovoltaico_multianual/cordoba_yf_tracker_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_yf_tracker_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 1061.486572265625,
         "max": 2035.0826416015625,
@@ -802,14 +818,14 @@
           "#fde725"
         ],
         "labels": [
-          "1750",
-          "1855",
-          "1960",
-          "2065",
-          "2170"
+          "1550",
+          "1671",
+          "1792",
+          "1914",
+          "2035"
         ],
-        "norm_min": 1750.0,
-        "norm_max": 2170.0,
+        "norm_min": 1550.0,
+        "norm_max": 2035.0,
         "is_categorical": false
       },
       "histogram": {
@@ -869,6 +885,8 @@
       "format": ".1f",
       "png_overlay": "overlays/cf_fijo_2020_2025.png",
       "grid_data_url": "data/grids/cf_fijo.json",
+      "tif_url": "../data/ready/maps_geotiff/02_potencial_fotovoltaico_multianual/cordoba_cf_fijo_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_cf_fijo_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 10.98072624206543,
         "max": 20.44821548461914,
@@ -974,6 +992,8 @@
       "format": ".1f",
       "png_overlay": "overlays/cf_tracker_2020_2025.png",
       "grid_data_url": "data/grids/cf_trk.json",
+      "tif_url": "../data/ready/maps_geotiff/02_potencial_fotovoltaico_multianual/cordoba_cf_tracker_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_cf_tracker_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 12.117426872253418,
         "max": 23.231536865234375,
@@ -1012,14 +1032,14 @@
           "#fde725"
         ],
         "labels": [
-          "20.0",
-          "21.2",
-          "22.4",
-          "23.6",
-          "24.8"
+          "17.5",
+          "18.9",
+          "20.4",
+          "21.9",
+          "23.3"
         ],
-        "norm_min": 20.0,
-        "norm_max": 24.8,
+        "norm_min": 17.5,
+        "norm_max": 23.3,
         "is_categorical": false
       },
       "histogram": {
@@ -1079,6 +1099,8 @@
       "format": ".2f",
       "png_overlay": "overlays/ganancia_tracker_2020_2025.png",
       "grid_data_url": "data/grids/gain_trk.json",
+      "tif_url": "../data/ready/maps_geotiff/02_potencial_fotovoltaico_multianual/cordoba_ganancia_tracker_anual_medio_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_ganancia_tracker_anual_medio_2020_2025_2km_cog.tif",
       "stats": {
         "min": 7.745059967041016,
         "max": 15.283672332763672,
@@ -1117,14 +1139,14 @@
           "#006837"
         ],
         "labels": [
-          "14.40",
-          "16.65",
-          "18.90",
-          "21.15",
-          "23.40"
+          "7.75",
+          "9.64",
+          "11.53",
+          "13.41",
+          "15.30"
         ],
-        "norm_min": 14.4,
-        "norm_max": 23.4,
+        "norm_min": 7.75,
+        "norm_max": 15.3,
         "is_categorical": false
       },
       "histogram": {
@@ -1184,6 +1206,8 @@
       "format": ".1f",
       "png_overlay": "overlays/regiones_k3.png",
       "grid_data_url": "data/grids/regiones_k3.json",
+      "tif_url": "../data/ready/maps_geotiff/06_regionalizacion_y_zonas_homogeneas/cordoba_regiones_solares_k3_2km_cog.tif",
+      "tif_file": "cordoba_regiones_solares_k3_2km_cog.tif",
       "stats": {
         "min": 0.0,
         "max": 2.0,
@@ -1281,10 +1305,12 @@
       "name": "Variabilidad Interanual (CV %)",
       "category": "Diagn\u00f3sticos & Estabilidad",
       "unit": "%",
-      "desc": "Coeficiente de variaci\u00f3n interanual sexenal (Media Prov: 2,14%).",
+      "desc": "Coeficiente de variaci\u00f3n interanual sexenal (Media Prov: 2.32%).",
       "format": ".1f",
       "png_overlay": "overlays/cv_interanual_2020_2025.png",
       "grid_data_url": "data/grids/cv.json",
+      "tif_url": "../data/ready/maps_geotiff/05_variabilidad_y_convergencia/cordoba_cv_interanual_2020_2025_2km_cog.tif",
+      "tif_file": "cordoba_cv_interanual_2020_2025_2km_cog.tif",
       "stats": {
         "min": 0.34059199690818787,
         "max": 12.295207023620605,
@@ -1323,13 +1349,13 @@
           "#800026"
         ],
         "labels": [
-          "0.5",
-          "1.5",
-          "2.5",
+          "0.3",
+          "1.4",
+          "2.4",
           "3.5",
           "4.5"
         ],
-        "norm_min": 0.5,
+        "norm_min": 0.34,
         "norm_max": 4.5,
         "is_categorical": false
       },
@@ -1390,6 +1416,8 @@
       "format": ".2f",
       "png_overlay": "overlays/delta_2.png",
       "grid_data_url": "data/grids/delta_2.json",
+      "tif_url": "../data/ready/maps_geotiff/05_variabilidad_y_convergencia/cordoba_delta_2_pct_2km_cog.tif",
+      "tif_file": "cordoba_delta_2_pct_2km_cog.tif",
       "stats": {
         "min": -6.021552562713623,
         "max": 8.4638671875,
@@ -1495,6 +1523,8 @@
       "format": ".2f",
       "png_overlay": "overlays/delta_3.png",
       "grid_data_url": "data/grids/delta_3.json",
+      "tif_url": "../data/ready/maps_geotiff/05_variabilidad_y_convergencia/cordoba_delta_3_pct_2km_cog.tif",
+      "tif_file": "cordoba_delta_3_pct_2km_cog.tif",
       "stats": {
         "min": -6.905580997467041,
         "max": 5.2409987449646,
@@ -1600,6 +1630,8 @@
       "format": ".2f",
       "png_overlay": "overlays/delta_6.png",
       "grid_data_url": "data/grids/delta_6.json",
+      "tif_url": "../data/ready/maps_geotiff/05_variabilidad_y_convergencia/cordoba_delta_6_pct_2km_cog.tif",
+      "tif_file": "cordoba_delta_6_pct_2km_cog.tif",
       "stats": {
         "min": -1.3994135856628418,
         "max": 4.889023303985596,
