@@ -16,8 +16,9 @@ from scipy.optimize import curve_fit
 import json
 
 # Paths
-INPUT_FILE = Path("data/processed/stations/davis_qc_with_rest2.parquet")
-OUT_DIR = Path("data/processed/stations")
+ROOT_DIR = Path(__file__).resolve().parents[1]
+INPUT_FILE = ROOT_DIR / "data/processed/stations/davis_qc_with_rest2.parquet"
+OUT_DIR = ROOT_DIR / "data/processed/stations"
 PARAMS_OUT = OUT_DIR / "davis_calibration_params.json"
 CALIBRATED_OUT = OUT_DIR / "davis_calibrated_hourly.parquet"
 

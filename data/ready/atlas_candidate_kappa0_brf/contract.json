@@ -1,0 +1,27 @@
+{
+  "status": "CANDIDATE_KAPPA0_BRF",
+  "created_at": "2026-11-30T18:29:13.320703+00:00",
+  "model_layout": "regional_seasonal_3x4",
+  "radiometry": "abi_Rad_mul_kappa0_div_cosZ_unclipped",
+  "b0_params_path": "data/ready/b0_model/B0_params_kappa0_brf.json",
+  "b0_sha256": "1764fd61867359a78f6a6cb45ce56f6a45c73aa4e89e03de38efffa46f36c267",
+  "features": [
+    "reflectance",
+    "B0",
+    "Fr",
+    "cosZ",
+    "day_of_year"
+  ],
+  "temporal_alignment": "C_hourly_round_mean_consecutive_same_utc_day_v1",
+  "clearsky_midpoint_offset_min": 30,
+  "models_sha256": "6427abcb9a8fa5c6c413eda98febac7369537843d91234ab04d8e933eda3eb3e",
+  "training_year": 2020,
+  "temporal_holdout_year": 2021,
+  "versions": {
+    "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:50:58) [GCC 12.3.0]",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "pvlib": "0.13.1",
+    "sklearn": "1.5.1"
+  }
+}

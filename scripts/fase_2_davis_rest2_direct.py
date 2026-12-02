@@ -17,12 +17,14 @@ from scipy.interpolate import RegularGridInterpolator
 
 # Config
 # ------------------------------------------------------------------------------
-STATION_QC_FILE = Path("data/processed/stations/davis_qc_hourly.parquet")
-ATM_DIR = Path("data/raw/atm")
-OUT_FILE = Path("data/processed/stations/davis_qc_with_rest2.parquet")
+ROOT_DIR = Path(__file__).resolve().parents[1]
+STATION_QC_FILE = ROOT_DIR / "data/processed/stations/davis_qc_hourly.parquet"
+ATM_DIR = ROOT_DIR / "data/raw/atm"
+OUT_FILE = ROOT_DIR / "data/processed/stations/davis_qc_with_rest2.parquet"
 
 DEFAULT_AOD_550 = 0.1
-ALPHA = 1.3 
+ALPHA = 1.3
+HOURLY_MIDPOINT_OFFSET = pd.Timedelta(minutes=25) 
 
 def load_era5_interpolator(nc_path):
     ds = xr.open_dataset(nc_path, engine="h5netcdf")
@@ -112,68 +114,73 @@ def main():
             if df_month.empty:
                 continue
                 
-            # Preparar puntos de interpolación: (tiempo_float, lat, lon)
-            t_vals = df_month.index.values.astype("float64")
+            # Puntos de interpolación en el punto medio horario físico (+25 min), acotado al rango del archivo
+            t_mid_all = df_month.index + HOURLY_MIDPOINT_OFFSET
+            with xr.open_dataset(atm_file, engine="h5netcdf") as ds_t:
+                tc_e = 'valid_time' if 'valid_time' in ds_t.coords else 'time'
+                te_vals = ds_t[tc_e].values.astype("float64")
+                te_min, te_max = float(te_vals.min()), float(te_vals.max())
+            t_vals = np.clip(t_mid_all.asi8.astype("float64"), te_min, te_max)
             pts = np.column_stack((t_vals, df_month['latitude'].values, df_month['longitude'].values))
-            
+
             # Interpolación
             pressure_pa = interp_sp(pts)
             pwv_mm = interp_tcwv(pts)
-            
+
             if interp_aod:
-                aod550_val = interp_aod(pts)
+                with xr.open_dataset(cams_file, engine="h5netcdf") as ds_c:
+                    tc_c = 'valid_time' if 'valid_time' in ds_c.coords else 'time'
+                    tc_vals = ds_c[tc_c].values.astype("float64")
+                    tc_min, tc_max = float(tc_vals.min()), float(tc_vals.max())
+                pts_aod = np.column_stack((np.clip(t_mid_all.asi8.astype("float64"), tc_min, tc_max), df_month['latitude'].values, df_month['longitude'].values))
+                aod550_val = interp_aod(pts_aod)
                 aod550_val = np.nan_to_num(aod550_val, nan=DEFAULT_AOD_550)
             else:
                 aod550_val = np.full(len(df_month), DEFAULT_AOD_550)
-                
+
             # Conversión de unidades para Solis/REST2
             pwv_cm = pwv_mm / 10.0
             aod700 = aod550_val * (550 / 700) ** ALPHA
-            
-            # Calcular elevación solar para cada punto
-            # Para mayor precisión y velocidad, usamos pvlib por estación dentro del mes
+
+            # Calcular elevación solar para cada punto en el centro horario real (+25 min)
             df_month['ghi_cs'] = np.nan
             df_month['dni_cs'] = np.nan
             df_month['dhi_cs'] = np.nan
             df_month['cosZ'] = np.nan
             df_month['zenith'] = np.nan
-            
+
             for est, df_est in df_month.groupby('estacion'):
                 idx = df_est.index
+                t_eval = idx + HOURLY_MIDPOINT_OFFSET
                 lat = df_est['latitude'].iloc[0]
                 lon = df_est['longitude'].iloc[0]
-                
+
                 solpos = pvlib.solarposition.get_solarposition(
-                    time=idx,
+                    time=t_eval,
                     latitude=lat,
                     longitude=lon
                 )
                 
-                elev = 90.0 - solpos['zenith']
-                cos_z = np.cos(np.radians(solpos['zenith'].values))
-                
+                elev = 90.0 - solpos['zenith'].to_numpy()
+                cos_z = np.cos(np.radians(solpos['zenith'].to_numpy()))
+
                 # Obtener los índices de máscara booleanos como array de numpy
-                loc_mask = (df_month['estacion'] == est).values
-                
-                # Alinear las series de pandas usando el mismo índice temporal
-                pwv_series = pd.Series(pwv_cm[loc_mask], index=idx)
-                press_series = pd.Series(pressure_pa[loc_mask], index=idx)
-                aod_series = pd.Series(aod700[loc_mask], index=idx)
-                
-                # Ejecutar Solis
+                loc_mask = (df_month['estacion'] == est).to_numpy()
+
+                # Ejecutar Solis con arrays alineados en el centro horario (+25 min)
                 cs = pvlib.clearsky.simplified_solis(
                     apparent_elevation=elev,
-                    precipitable_water=pwv_series,
-                    pressure=press_series,
-                    aod700=aod_series
+                    precipitable_water=pwv_cm[loc_mask],
+                    pressure=pressure_pa[loc_mask],
+                    aod700=aod700[loc_mask]
                 )
-                
+
                 # Guardar en df_month
-                df_month.loc[df_month['estacion'] == est, 'ghi_cs'] = cs['ghi'].values
-                df_month.loc[df_month['estacion'] == est, 'dni_cs'] = cs['dni'].values
-                df_month.loc[df_month['estacion'] == est, 'dhi_cs'] = cs['dhi'].values
-                df_month.loc[df_month['estacion'] == est, 'cosZ'] = cos_z
-                df_month.loc[df_month['estacion'] == est, 'zenith'] = solpos['zenith'].values
+                df_month.loc[loc_mask, 'ghi_cs'] = np.asarray(cs['ghi'])
+                df_month.loc[loc_mask, 'dni_cs'] = np.asarray(cs['dni'])
+                df_month.loc[loc_mask, 'dhi_cs'] = np.asarray(cs['dhi'])
+                df_month.loc[loc_mask, 'cosZ'] = cos_z
+                df_month.loc[loc_mask, 'zenith'] = solpos['zenith'].to_numpy()
                 
             processed_dfs.append(df_month)
             print(f"   ✅ Mes {ym} procesado correctamente. Registros: {len(df_month)}")

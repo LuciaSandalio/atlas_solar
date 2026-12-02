@@ -282,6 +282,7 @@ def main():
         (12, 'Diciembre', 'diciembre', 31)
     ]
 
+    monthly_md_rows = []
     for m_num, m_name, m_lower, d_in_m in nombres_meses:
         vals_m = df_months[m_name].values
         grid_m = make_2d(vals_m)
@@ -296,7 +297,10 @@ def main():
         }
         out_f = p3_dir / fname
         export_cog(out_f, grid_m, raster_transform, meta)
-        prov_mean = vals_m[prov_mask].mean()
+        prov_mean = float(vals_m[prov_mask].mean())
+        monthly_md_rows.append(
+            f"| {m_num:02d} {m_name} | `{fname}` | {prov_mean:.1f} | {prov_mean/d_in_m:.2f} |"
+        )
         print(f"   ✓ {fname:<52} [Media Prov: {prov_mean:6.1f} kWh/m2/mes | {prov_mean/d_in_m:4.2f} kWh/m2/dia]")
 
     (p3_dir / "README.md").write_text(
@@ -309,18 +313,8 @@ def main():
         "de días del mes correspondiente:\n\n"
         "| Mes | Archivo | Media Provincial (kWh/m²/mes) | Media Diaria (HSP/día) |\n"
         "| :--- | :--- | :--- | :--- |\n"
-        "| 01 Enero | `cordoba_ghi_mensual_01_enero_2020_2025_2km_cog.tif` | 227,9 | 7,35 |\n"
-        "| 02 Febrero | `cordoba_ghi_mensual_02_febrero_2020_2025_2km_cog.tif` | 189,6 | 6,71 |\n"
-        "| 03 Marzo | `cordoba_ghi_mensual_03_marzo_2020_2025_2km_cog.tif` | 162,8 | 5,25 |\n"
-        "| 04 Abril | `cordoba_ghi_mensual_04_abril_2020_2025_2km_cog.tif` | 127,6 | 4,25 |\n"
-        "| 05 Mayo | `cordoba_ghi_mensual_05_mayo_2020_2025_2km_cog.tif` | 101,4 | 3,27 |\n"
-        "| 06 Junio | `cordoba_ghi_mensual_06_junio_2020_2025_2km_cog.tif` | 82,9 | 2,76 |\n"
-        "| 07 Julio | `cordoba_ghi_mensual_07_julio_2020_2025_2km_cog.tif` | 93,6 | 3,02 |\n"
-        "| 08 Agosto | `cordoba_ghi_mensual_08_agosto_2020_2025_2km_cog.tif` | 128,7 | 4,15 |\n"
-        "| 09 Septiembre | `cordoba_ghi_mensual_09_septiembre_2020_2025_2km_cog.tif` | 155,0 | 5,17 |\n"
-        "| 10 Octubre | `cordoba_ghi_mensual_10_octubre_2020_2025_2km_cog.tif` | 190,4 | 6,14 |\n"
-        "| 11 Noviembre | `cordoba_ghi_mensual_11_noviembre_2020_2025_2km_cog.tif` | 203,1 | 6,77 |\n"
-        "| 12 Diciembre | `cordoba_ghi_mensual_12_diciembre_2020_2025_2km_cog.tif` | 226,3 | 7,30 |\n",
+        + "\n".join(monthly_md_rows)
+        + "\n",
         encoding="utf-8"
     )
 
@@ -421,6 +415,8 @@ def main():
         prov_mean = vals[prov_mask].mean()
         print(f"   ✓ {fname:<52} [Media Prov: {prov_mean:+.2f} {unit}]")
 
+    cv_prov = df_conv['cv_interanual_pct'].values[prov_mask]
+    d6_prov = np.abs(df_conv['delta_6_pct'].values[prov_mask]) if 'delta_6_pct' in df_conv.columns else np.array([0.0])
     (p5_dir / "README.md").write_text(
         "# 05 — Variabilidad Interanual y Convergencia Temporal\n\n"
         "Contiene los mapas ráster COG que cuantifican la dispersión interanual del recurso solar "
@@ -428,10 +424,10 @@ def main():
         "## Archivos y Métricas\n\n"
         "- `cordoba_cv_interanual_2020_2025_2km_cog.tif`: Coeficiente de variación interanual sexenal "
         "($\\sigma / \\mu \\times 100\\%$). Cuantifica el riesgo de incertidumbre interanual. "
-        "Media provincial: **2,14%** (rango: 0,47% en llanura a 16,99% en cumbres).\n"
+        f"Media provincial: **{cv_prov.mean():.2f}%** (rango: {cv_prov.min():.2f}% a {cv_prov.max():.2f}%).\n"
         "- `cordoba_delta_2_pct_2km_cog.tif` a `cordoba_delta_6_pct_2km_cog.tif`: Sensibilidad incremental "
         "$\\Delta_k = 100 \\times (\\bar{H}_k - \\bar{H}_{k-1}) / \\bar{H}_{k-1}$. Demuestra cómo las oscilaciones "
-        "se amortiguan (|$\\Delta_6$| media provincial = **0,15%**), garantizando representatividad climática.\n",
+        f"se amortiguan (|$\\Delta_6$| media provincial = **{d6_prov.mean():.2f}%**), garantizando representatividad climática.\n",
         encoding="utf-8"
     )
 
@@ -471,6 +467,27 @@ def main():
     # CATÁLOGO MAESTRO README.MD EN EL DIRECTORIO RAÍZ DE GEOTIFF
     # =========================================================================
     print("\n📝 Generando Catálogo Maestro README.md en: maps_geotiff/README.md...")
+    dm_prov = df_multi.loc[prov_mask]
+    def _row_stat(col_vals, fmt=".1f", prefix="", suffix=""):
+        v = np.asarray(col_vals)
+        return f"{prefix}{v.mean():{fmt}}{suffix}", f"{v.min():{fmt}}{suffix} – {v.max():{fmt}}{suffix}"
+
+    summary_rows = [
+        ("**GHI Anual**", "kWh/m²/año", *_row_stat(dm_prov["ghi_anual_kwh_m2"], ".1f"), "`01_recurso_solar_multianual/cordoba_ghi_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**DNI Anual**", "kWh/m²/año", *_row_stat(dm_prov["dni_anual_kwh_m2"], ".1f"), "`01_recurso_solar_multianual/cordoba_dni_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**DHI Anual**", "kWh/m²/año", *_row_stat(dm_prov["dhi_anual_kwh_m2"], ".1f"), "`01_recurso_solar_multianual/cordoba_dhi_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**HSP Diaria**", "HSP/día", *_row_stat(dm_prov["ghi_anual_kwh_m2"] / 365.25, ".2f"), "`01_recurso_solar_multianual/cordoba_psh_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**POA Fijo 30°**", "kWh/m²/año", *_row_stat(dm_prov["poa_fijo_anual_kwh_m2"], ".1f"), "`02_potencial_fotovoltaico_multianual/cordoba_poa_fijo_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**POA Seguidor**", "kWh/m²/año", *_row_stat(dm_prov["poa_tracker_anual_kwh_m2"], ".1f"), "`02_potencial_fotovoltaico_multianual/cordoba_poa_tracker_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**$Y_f$ Fijo**", "kWh/kWp/año", *_row_stat(dm_prov["yf_fixed_kwh_kwp"], ".1f"), "`02_potencial_fotovoltaico_multianual/cordoba_yf_fijo_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**$Y_f$ Seguidor**", "kWh/kWp/año", *_row_stat(dm_prov["yf_tracker_kwh_kwp"], ".1f"), "`02_potencial_fotovoltaico_multianual/cordoba_yf_tracker_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**CF Fijo**", "%", *_row_stat(100.0 * dm_prov["yf_fixed_kwh_kwp"] / 8766.0, ".2f", suffix="%"), "`02_potencial_fotovoltaico_multianual/cordoba_cf_fijo_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**CF Seguidor**", "%", *_row_stat(100.0 * dm_prov["yf_tracker_kwh_kwp"] / 8766.0, ".2f", suffix="%"), "`02_potencial_fotovoltaico_multianual/cordoba_cf_tracker_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**Ganancia Seguidor**", "%", *_row_stat(100.0 * (dm_prov["yf_tracker_kwh_kwp"] / dm_prov["yf_fixed_kwh_kwp"] - 1.0), ".2f", suffix="%"), "`02_potencial_fotovoltaico_multianual/cordoba_ganancia_tracker_anual_medio_2020_2025_2km_cog.tif`"),
+        ("**CV Interanual**", "%", *_row_stat(cv_prov, ".2f", suffix="%"), "`05_variabilidad_y_convergencia/cordoba_cv_interanual_2020_2025_2km_cog.tif`"),
+    ]
+    summary_md = "\n".join(f"| {v} | {u} | {m} | {r} | {p} |" for v, u, m, r, p in summary_rows)
+
     (MAPS_DIR / "README.md").write_text(
         "# Catálogo Cartográfico Oficial de Rásters GeoTIFF (COG)\n"
         "## Atlas Solar de la Provincia de Córdoba (Convenio ATLAS II)\n\n"
@@ -501,18 +518,8 @@ def main():
         "## Resumen Rápido de Variables Principales (Climatología Sexenal 2020–2025)\n\n"
         "| Variable | Unidad | Media Prov. | Rango Min – Max | Ruta Relativa |\n"
         "| :--- | :--- | :--- | :--- | :--- |\n"
-        "| **GHI Anual** | kWh/m²/año | 1.889,3 | 1.081,9 – 2.054,7 | `01_recurso_solar_multianual/cordoba_ghi_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **DNI Anual** | kWh/m²/año | 1.985,2 | 396,6 – 2.279,2 | `01_recurso_solar_multianual/cordoba_dni_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **DHI Anual** | kWh/m²/año | 604,9 | 564,5 – 910,2 | `01_recurso_solar_multianual/cordoba_dhi_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **HSP Diaria** | HSP/día | 5,17 | 2,96 – 5,63 | `01_recurso_solar_multianual/cordoba_psh_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **POA Fijo 30°** | kWh/m²/año | 2.016,6 | 1.042,3 – 2.206,0 | `02_potencial_fotovoltaico_multianual/cordoba_poa_fijo_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **POA Seguidor** | kWh/m²/año | 2.461,6 | 1.201,5 – 2.701,6 | `02_potencial_fotovoltaico_multianual/cordoba_poa_tracker_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **$Y_f$ Fijo** | kWh/kWp/año | 1.644,7 | 870,5 – 1.792,6 | `02_potencial_fotovoltaico_multianual/cordoba_yf_fijo_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **$Y_f$ Seguidor** | kWh/kWp/año | 1.982,2 | 995,6 – 2.167,5 | `02_potencial_fotovoltaico_multianual/cordoba_yf_tracker_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **CF Fijo** | % | 18,77% | 9,94% – 20,46% | `02_potencial_fotovoltaico_multianual/cordoba_cf_fijo_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **CF Seguidor** | % | 22,63% | 11,37% – 24,74% | `02_potencial_fotovoltaico_multianual/cordoba_cf_tracker_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **Ganancia Seguidor** | % | +20,51% | 14,38% – 23,36% | `02_potencial_fotovoltaico_multianual/cordoba_ganancia_tracker_anual_medio_2020_2025_2km_cog.tif` |\n"
-        "| **CV Interanual** | % | 2,14% | 0,47% – 16,99% | `05_variabilidad_y_convergencia/cordoba_cv_interanual_2020_2025_2km_cog.tif` |\n\n"
+        + summary_md
+        + "\n\n"
         "## Uso en Software SIG (QGIS, ArcGIS, Python, R)\n"
         "Todos los archivos son rásters georreferenciados estándar EPSG:4326. Pueden arrastrarse directamente "
         "a la vista de QGIS o ArcGIS. Debido a las pirámides COG internas, el renderizado es instantáneo incluso "

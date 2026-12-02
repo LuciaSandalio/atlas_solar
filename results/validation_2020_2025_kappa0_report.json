@@ -1,0 +1,283 @@
+{
+  "pilar_overall": {
+    "n": 17468,
+    "r2": 0.9401,
+    "rmse": 68.66,
+    "mae": 50.14,
+    "mbe": -9.9,
+    "mean_obs": 516.54,
+    "rrmse_pct": 13.29,
+    "rmbe_pct": -1.92,
+    "group": "overall",
+    "subgroup": "PILAR_2020_2025"
+  },
+  "pilar_by_year": [
+    {
+      "n": 3137,
+      "r2": 0.9441,
+      "rmse": 64.53,
+      "mae": 45.22,
+      "mbe": -9.94,
+      "mean_obs": 530.46,
+      "rrmse_pct": 12.17,
+      "rmbe_pct": -1.87,
+      "group": "year",
+      "subgroup": "2020"
+    },
+    {
+      "n": 3153,
+      "r2": 0.9284,
+      "rmse": 73.14,
+      "mae": 53.61,
+      "mbe": -13.18,
+      "mean_obs": 541.97,
+      "rrmse_pct": 13.49,
+      "rmbe_pct": -2.43,
+      "group": "year",
+      "subgroup": "2021"
+    },
+    {
+      "n": 3080,
+      "r2": 0.9404,
+      "rmse": 67.44,
+      "mae": 50.82,
+      "mbe": -16.33,
+      "mean_obs": 557.73,
+      "rrmse_pct": 12.09,
+      "rmbe_pct": -2.93,
+      "group": "year",
+      "subgroup": "2022"
+    },
+    {
+      "n": 3148,
+      "r2": 0.9428,
+      "rmse": 69.56,
+      "mae": 51.18,
+      "mbe": -8.13,
+      "mean_obs": 491.93,
+      "rrmse_pct": 14.14,
+      "rmbe_pct": -1.65,
+      "group": "year",
+      "subgroup": "2023"
+    },
+    {
+      "n": 2714,
+      "r2": 0.9421,
+      "rmse": 69.83,
+      "mae": 51.32,
+      "mbe": -5.45,
+      "mean_obs": 491.71,
+      "rrmse_pct": 14.2,
+      "rmbe_pct": -1.11,
+      "group": "year",
+      "subgroup": "2024"
+    },
+    {
+      "n": 2236,
+      "r2": 0.9377,
+      "rmse": 66.65,
+      "mae": 48.34,
+      "mbe": -4.22,
+      "mean_obs": 469.22,
+      "rrmse_pct": 14.2,
+      "rmbe_pct": -0.9,
+      "group": "year",
+      "subgroup": "2025"
+    }
+  ],
+  "pilar_diurnal": [
+    {
+      "n": 8525,
+      "r2": 0.9494,
+      "rmse": 64.6,
+      "mae": 44.04,
+      "mbe": 11.06,
+      "mean_obs": 483.18,
+      "rrmse_pct": 13.37,
+      "rmbe_pct": 2.29,
+      "group": "diurnal",
+      "subgroup": "morning_utc_lt16"
+    },
+    {
+      "n": 8943,
+      "r2": 0.9284,
+      "rmse": 72.31,
+      "mae": 55.96,
+      "mbe": -29.87,
+      "mean_obs": 548.35,
+      "rrmse_pct": 13.19,
+      "rmbe_pct": -5.45,
+      "group": "diurnal",
+      "subgroup": "afternoon_utc_ge16"
+    }
+  ],
+  "davis_splits": [
+    {
+      "n": 2591778,
+      "r2": 0.8556,
+      "rmse": 110.57,
+      "mae": 78.0,
+      "mbe": -2.5,
+      "mean_obs": 491.23,
+      "rrmse_pct": 22.51,
+      "rmbe_pct": -0.51,
+      "group": "overall",
+      "subgroup": "all_2020_2025",
+      "n_stations": 166
+    },
+    {
+      "n": 159225,
+      "r2": 0.8661,
+      "rmse": 107.45,
+      "mae": 73.39,
+      "mbe": -3.11,
+      "mean_obs": 529.8,
+      "rrmse_pct": 20.28,
+      "rmbe_pct": -0.59,
+      "group": "overall",
+      "subgroup": "train_2020",
+      "n_stations": 101
+    },
+    {
+      "n": 2432553,
+      "r2": 0.8548,
+      "rmse": 110.77,
+      "mae": 78.3,
+      "mbe": -2.46,
+      "mean_obs": 488.71,
+      "rrmse_pct": 22.67,
+      "rmbe_pct": -0.5,
+      "group": "overall",
+      "subgroup": "holdout_2021_2025",
+      "n_stations": 166
+    }
+  ],
+  "davis_by_year": [
+    {
+      "n": 159225,
+      "r2": 0.8661,
+      "rmse": 107.45,
+      "mae": 73.39,
+      "mbe": -3.11,
+      "mean_obs": 529.8,
+      "rrmse_pct": 20.28,
+      "rmbe_pct": -0.59,
+      "group": "year",
+      "subgroup": "2020",
+      "n_stations": 101
+    },
+    {
+      "n": 367965,
+      "r2": 0.8446,
+      "rmse": 111.84,
+      "mae": 79.32,
+      "mbe": -9.06,
+      "mean_obs": 511.97,
+      "rrmse_pct": 21.85,
+      "rmbe_pct": -1.77,
+      "group": "year",
+      "subgroup": "2021",
+      "n_stations": 132
+    },
+    {
+      "n": 464765,
+      "r2": 0.8618,
+      "rmse": 105.59,
+      "mae": 76.36,
+      "mbe": -9.03,
+      "mean_obs": 524.56,
+      "rrmse_pct": 20.13,
+      "rmbe_pct": -1.72,
+      "group": "year",
+      "subgroup": "2022",
+      "n_stations": 147
+    },
+    {
+      "n": 527033,
+      "r2": 0.8679,
+      "rmse": 107.05,
+      "mae": 76.3,
+      "mbe": -1.25,
+      "mean_obs": 471.45,
+      "rrmse_pct": 22.71,
+      "rmbe_pct": -0.27,
+      "group": "year",
+      "subgroup": "2023",
+      "n_stations": 162
+    },
+    {
+      "n": 539135,
+      "r2": 0.8587,
+      "rmse": 109.76,
+      "mae": 77.75,
+      "mbe": -0.56,
+      "mean_obs": 470.68,
+      "rrmse_pct": 23.32,
+      "rmbe_pct": -0.12,
+      "group": "year",
+      "subgroup": "2024",
+      "n_stations": 163
+    },
+    {
+      "n": 533655,
+      "r2": 0.8346,
+      "rmse": 118.77,
+      "mae": 81.83,
+      "mbe": 4.72,
+      "mean_obs": 476.7,
+      "rrmse_pct": 24.92,
+      "rmbe_pct": 0.99,
+      "group": "year",
+      "subgroup": "2025",
+      "n_stations": 162
+    }
+  ],
+  "davis_holdout_regions": [
+    {
+      "n": 338181,
+      "r2": 0.7799,
+      "rmse": 138.53,
+      "mae": 98.4,
+      "mbe": -16.16,
+      "mean_obs": 467.57,
+      "rrmse_pct": 29.63,
+      "rmbe_pct": -3.46,
+      "group": "holdout_region",
+      "subgroup": "R0",
+      "n_stations": 30
+    },
+    {
+      "n": 1038717,
+      "r2": 0.8683,
+      "rmse": 106.44,
+      "mae": 76.65,
+      "mbe": -0.38,
+      "mean_obs": 497.24,
+      "rrmse_pct": 21.41,
+      "rmbe_pct": -0.08,
+      "group": "holdout_region",
+      "subgroup": "R1",
+      "n_stations": 70
+    },
+    {
+      "n": 1055655,
+      "r2": 0.8659,
+      "rmse": 104.78,
+      "mae": 73.49,
+      "mbe": -0.11,
+      "mean_obs": 487.09,
+      "rrmse_pct": 21.51,
+      "rmbe_pct": -0.02,
+      "group": "holdout_region",
+      "subgroup": "R2",
+      "n_stations": 66
+    }
+  ],
+  "davis_station_medians": {
+    "n_stations": 166,
+    "median_r2": 0.8779,
+    "median_rmse": 101.8,
+    "median_mae": 74.2,
+    "median_mbe": -4.7
+  }
+}

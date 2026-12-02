@@ -124,6 +124,7 @@ def test_extraction_captures_scene_identity_and_projection(tmp_path, monkeypatch
     ds['Rad'] = xr.DataArray(np.full((21, 21), 10.), dims=['y', 'x'],
                              attrs={'grid_mapping': 'projection'})
     ds['band_id'] = xr.DataArray(2)
+    ds['kappa0'] = xr.DataArray(0.002)
     ds.attrs['platform_ID'] = 'G19'
     source = tmp_path/'scene.nc'
     ds.to_netcdf(source, engine='h5netcdf')
@@ -133,8 +134,31 @@ def test_extraction_captures_scene_identity_and_projection(tmp_path, monkeypatch
     assert result.satellite.tolist() == ['G19']
     assert result.source_file.tolist() == ['scene.nc']
     assert np.isfinite(result.reflectance).all()
+    cosz = np.cos(np.deg2rad(result.zenith_deg.iloc[0]))
+    assert result.reflectance.iloc[0] == pytest.approx((10.0 * 0.002) / cosz, rel=1e-5)
+    assert result.attrs['scene_provenance']['kappa0'] == pytest.approx(0.002)
+    assert result.attrs['scene_provenance']['kappa0_source'] == 'netcdf_kappa0'
     assert result.attrs['scene_provenance']['sha256'] == extraction.file_sha256(source)
     assert result.attrs['scene_provenance']['projection']['longitude_of_projection_origin'] == -75
+
+
+def test_extraction_uses_kappa0_without_1_2_clip(tmp_path, monkeypatch):
+    from scripts import fase_1_b_mass_grid2km as extraction
+    ds = projection_scene(-75).reindex(x=np.linspace(-0.2, 0.2, 21),
+                                      y=np.linspace(-0.2, 0.2, 21), fill_value=750)
+    ds.x.attrs['units'] = 'rad'
+    ds.y.attrs['units'] = 'rad'
+    ds['Rad'] = xr.DataArray(np.full((21, 21), 750.), dims=['y', 'x'],
+                             attrs={'grid_mapping': 'projection'})
+    ds['band_id'] = xr.DataArray(2)
+    ds['kappa0'] = xr.DataArray(0.0019181)
+    ds.attrs['platform_ID'] = 'G19'
+    source = tmp_path/'bright_cloud.nc'
+    ds.to_netcdf(source, engine='h5netcdf')
+    monkeypatch.setattr(extraction, '_WORKER_GRID_DF',
+                        pd.DataFrame({'cell_id': [7], 'lon': [-64.], 'lat': [-32.]}))
+    result = extraction.extract_scene_from_local_netcdf(source, pd.Timestamp('2026-10-22 16:00Z'))
+    assert result.reflectance.iloc[0] > 1.2
 
 
 def test_published_day_has_verifiable_metadata_and_cannot_be_reused_after_tampering(tmp_path, monkeypatch):

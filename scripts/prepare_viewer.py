@@ -357,7 +357,7 @@ def main():
             "cmap": "RdBu_r",
             "fixed_range": (-1.5, 1.5),
             "format": ".2f",
-            "desc": "Variación porcentual acumulada al incorporar el año 2025 (|Delta_6| media = 0,15%)."
+            "desc": f"Variación porcentual acumulada al incorporar el año 2025 (|Delta_6| media = {float(np.abs(df_multi.loc[df_multi['in_province'], 'delta_6_pct']).mean()):.2f}%)."
         }
     ]
 

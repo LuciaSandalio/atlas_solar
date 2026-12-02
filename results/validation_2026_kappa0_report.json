@@ -1,0 +1,162 @@
+{
+  "summary_2026": {
+    "n_days": 328,
+    "first_day": "20260101",
+    "last_day": "20261124",
+    "gap_filled_complete_days": true,
+    "mean_coverage_pct": 75.2428434358669,
+    "provincial_mean_ghi_observed_only_kwh_m2": 1366.9711521048728,
+    "provincial_mean_ghi_acum_kwh_m2": 1411.446980150979,
+    "provincial_mean_ghi_diario_kwh_m2": 4.3031920126554235,
+    "provincial_mean_dni_diario_kwh_m2": 3.8894034872211978,
+    "provincial_mean_yf_fixed_diario": 4.013980178867989,
+    "provincial_mean_yf_tracker_diario": 4.367124851315015,
+    "figure": "/home/chula/Escritorio/atlas_solar/reportes/figures/atlas_2026_disponible_panel.png"
+  },
+  "cog_stats": {
+    "cordoba_2026_dni_acumulado_kwh_m2.tif": {
+      "shape": [
+        328,
+        244
+      ],
+      "crs": "EPSG:4326",
+      "n_valid_pixels": 48645,
+      "min": 386.06,
+      "mean": 1275.72,
+      "max": 1569.63
+    },
+    "cordoba_2026_ghi_acumulado_kwh_m2.tif": {
+      "shape": [
+        328,
+        244
+      ],
+      "crs": "EPSG:4326",
+      "n_valid_pixels": 48645,
+      "min": 1015.38,
+      "mean": 1411.45,
+      "max": 1582.83
+    },
+    "cordoba_2026_ghi_diario_medio_kwh_m2.tif": {
+      "shape": [
+        328,
+        244
+      ],
+      "crs": "EPSG:4326",
+      "n_valid_pixels": 48645,
+      "min": 3.1,
+      "mean": 4.3,
+      "max": 4.83
+    },
+    "cordoba_2026_yf_fijo_acumulado_kwh_kwp.tif": {
+      "shape": [
+        328,
+        244
+      ],
+      "crs": "EPSG:4326",
+      "n_valid_pixels": 48645,
+      "min": 859.22,
+      "mean": 1316.59,
+      "max": 1473.77
+    },
+    "cordoba_2026_yf_tracker_acumulado_kwh_kwp.tif": {
+      "shape": [
+        328,
+        244
+      ],
+      "crs": "EPSG:4326",
+      "n_valid_pixels": 48645,
+      "min": 920.69,
+      "mean": 1432.42,
+      "max": 1621.21
+    }
+  },
+  "validation_overall": {
+    "n": 482475,
+    "r2": 0.8506,
+    "rmse": 107.58,
+    "mae": 75.9,
+    "mbe": 11.01,
+    "mean_obs": 420.58,
+    "rrmse_pct": 25.58,
+    "rmbe_pct": 2.62,
+    "group": "overall",
+    "subgroup": "all_2026",
+    "n_stations": 162
+  },
+  "validation_regions": [
+    {
+      "n": 91359,
+      "r2": 0.8017,
+      "rmse": 124.67,
+      "mae": 87.5,
+      "mbe": -4.83,
+      "mean_obs": 410.15,
+      "rrmse_pct": 30.4,
+      "rmbe_pct": -1.18,
+      "group": "region",
+      "subgroup": "R0",
+      "n_stations": 30
+    },
+    {
+      "n": 200830,
+      "r2": 0.8658,
+      "rmse": 103.38,
+      "mae": 73.96,
+      "mbe": 16.68,
+      "mean_obs": 426.45,
+      "rrmse_pct": 24.24,
+      "rmbe_pct": 3.91,
+      "group": "region",
+      "subgroup": "R1",
+      "n_stations": 68
+    },
+    {
+      "n": 190286,
+      "r2": 0.8579,
+      "rmse": 102.97,
+      "mae": 72.38,
+      "mbe": 12.64,
+      "mean_obs": 419.41,
+      "rrmse_pct": 24.55,
+      "rmbe_pct": 3.01,
+      "group": "region",
+      "subgroup": "R2",
+      "n_stations": 64
+    }
+  ],
+  "validation_diurnal": [
+    {
+      "n": 241703,
+      "r2": 0.87,
+      "rmse": 100.19,
+      "mae": 70.46,
+      "mbe": 32.58,
+      "mean_obs": 383.75,
+      "rrmse_pct": 26.11,
+      "rmbe_pct": 8.49,
+      "group": "diurnal",
+      "subgroup": "morning_utc_lt16",
+      "n_stations": 162
+    },
+    {
+      "n": 240772,
+      "r2": 0.8251,
+      "rmse": 114.52,
+      "mae": 81.36,
+      "mbe": -10.64,
+      "mean_obs": 457.56,
+      "rrmse_pct": 25.03,
+      "rmbe_pct": -2.33,
+      "group": "diurnal",
+      "subgroup": "afternoon_utc_ge16",
+      "n_stations": 162
+    }
+  ],
+  "station_medians": {
+    "n_stations": 162,
+    "median_r2": 0.8764,
+    "median_rmse": 99.24,
+    "median_mae": 72.13,
+    "median_mbe": 10.79
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "n_days": 328,
+  "first_day": "20260101",
+  "last_day": "20261124",
+  "gap_filled_complete_days": true,
+  "mean_coverage_pct": 75.2428434358669,
+  "provincial_mean_ghi_observed_only_kwh_m2": 1366.9711521048728,
+  "provincial_mean_ghi_acum_kwh_m2": 1411.446980150979,
+  "provincial_mean_ghi_diario_kwh_m2": 4.3031920126554235,
+  "provincial_mean_dni_diario_kwh_m2": 3.8894034872211978,
+  "provincial_mean_yf_fixed_diario": 4.013980178867989,
+  "provincial_mean_yf_tracker_diario": 4.367124851315015,
+  "figure": "/home/chula/Escritorio/atlas_solar/reportes/figures/atlas_2026_disponible_panel.png"
+}

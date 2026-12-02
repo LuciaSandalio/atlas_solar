@@ -67,7 +67,10 @@ DEFAULT_TMP_DIR = ROOT_DIR / "data" / ".tmp_download"
 DEFAULT_INDEX_DIR = ROOT_DIR / "data" / "goes"
 DEFAULT_FAILED_LOG = ROOT_DIR / "metadata" / "failed_scenes_2km.jsonl"
 
-ESUN_C02 = 663.274  # W/(m^2 um) para Banda 2 (0.64 um)
+ESUN_BY_SAT = {
+    "G16": 1631.3350830078125,  # GOES-16 ABI C02 bandpass-weighted solar irradiance (W/m^2/um)
+    "G19": 1622.087890625,      # GOES-19 ABI C02 bandpass-weighted solar irradiance (W/m^2/um)
+}
 CBA_CENTROID_LAT = -32.5
 CBA_CENTROID_LON = -63.5
 
@@ -238,6 +241,25 @@ def extract_scene_from_local_netcdf(
             method="linear"
         ).values.astype(np.float32)
 
+        if "kappa0" in ds:
+            kappa0 = float(ds["kappa0"].item())
+            kappa0_source = "netcdf_kappa0"
+        else:
+            doy = scene_time.dayofyear
+            b = 2.0 * np.pi * (doy - 1.0) / 365.0
+            d2 = 1.0 / (
+                1.000110
+                + 0.034221 * np.cos(b)
+                + 0.001280 * np.sin(b)
+                + 0.000719 * np.cos(2.0 * b)
+                + 0.000077 * np.sin(2.0 * b)
+            )
+            kappa0 = float(np.pi * d2 / ESUN_BY_SAT[satellite])
+            kappa0_source = "esun_spencer_fallback"
+
+        if not np.isfinite(kappa0) or kappa0 <= 0.0:
+            raise ValueError(f"Invalid kappa0 in {Path(nc_path).name}: {kappa0!r}")
+
     lats = _WORKER_GRID_DF["lat"].values
     lons = _WORKER_GRID_DF["lon"].values
     n_pts = len(lats)
@@ -248,8 +270,8 @@ def extract_scene_from_local_netcdf(
     azimuth_deg = sp["azimuth"].values.astype(np.float32)
 
     cosz = np.cos(np.deg2rad(zenith_deg))
-    reflectance = np.where(cosz > 0.0, (np.pi * rad_pts) / (ESUN_C02 * cosz), np.nan)
-    reflectance = np.clip(reflectance, 0.0, 1.2).astype(np.float32)
+    reflectance = np.where(cosz > 0.0, (rad_pts * kappa0) / cosz, np.nan)
+    reflectance = np.where(np.isfinite(reflectance), np.maximum(reflectance, 0.0), np.nan).astype(np.float32)
 
     result = pd.DataFrame({
         "cell_id": _WORKER_GRID_DF["cell_id"].values.astype(np.int32),
@@ -267,9 +289,10 @@ def extract_scene_from_local_netcdf(
         'source_file': Path(nc_path).name, 'sha256': file_sha256(nc_path),
         'satellite': satellite, 'timestamp': str(scene_time),
         'projection': projection_attrs,
-        'radiometry': 'legacy_pi_Rad_div_ESUN_div_cosZ_clip_0_1.2',
-        'ESUN_C02': ESUN_C02,
-        'radiometry_validation': 'PENDING; preserved convention, not cross-satellite calibration approval',
+        'radiometry': 'abi_Rad_mul_kappa0_div_cosZ_unclipped',
+        'kappa0': kappa0,
+        'kappa0_source': kappa0_source,
+        'radiometry_validation': 'BRF_kappa0_div_cosZ_ablation_2020_2025',
     }
     return result
 
@@ -694,7 +717,8 @@ Ejemplos de Uso Multinodo / Multimáquina:
         days_to_process = []
         for y in target_years:
             y_start = datetime(y, 1, 1)
-            y_end = min(datetime(y, 12, 31), datetime(2025, 12, 31))
+            today_utc = datetime.now(timezone.utc).replace(tzinfo=None)
+            y_end = min(datetime(y, 12, 31), today_utc)
             cur = y_start
             while cur <= y_end:
                 days_to_process.append(cur.strftime("%Y%m%d"))

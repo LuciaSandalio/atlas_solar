@@ -31,18 +31,18 @@ maps_geotiff/
 
 | Variable | Unidad | Media Prov. | Rango Min – Max | Ruta Relativa |
 | :--- | :--- | :--- | :--- | :--- |
-| **GHI Anual** | kWh/m²/año | 1.889,3 | 1.081,9 – 2.054,7 | `01_recurso_solar_multianual/cordoba_ghi_anual_medio_2020_2025_2km_cog.tif` |
-| **DNI Anual** | kWh/m²/año | 1.985,2 | 396,6 – 2.279,2 | `01_recurso_solar_multianual/cordoba_dni_anual_medio_2020_2025_2km_cog.tif` |
-| **DHI Anual** | kWh/m²/año | 604,9 | 564,5 – 910,2 | `01_recurso_solar_multianual/cordoba_dhi_anual_medio_2020_2025_2km_cog.tif` |
-| **HSP Diaria** | HSP/día | 5,17 | 2,96 – 5,63 | `01_recurso_solar_multianual/cordoba_psh_anual_medio_2020_2025_2km_cog.tif` |
-| **POA Fijo 30°** | kWh/m²/año | 2.016,6 | 1.042,3 – 2.206,0 | `02_potencial_fotovoltaico_multianual/cordoba_poa_fijo_anual_medio_2020_2025_2km_cog.tif` |
-| **POA Seguidor** | kWh/m²/año | 2.461,6 | 1.201,5 – 2.701,6 | `02_potencial_fotovoltaico_multianual/cordoba_poa_tracker_anual_medio_2020_2025_2km_cog.tif` |
-| **$Y_f$ Fijo** | kWh/kWp/año | 1.644,7 | 870,5 – 1.792,6 | `02_potencial_fotovoltaico_multianual/cordoba_yf_fijo_anual_medio_2020_2025_2km_cog.tif` |
-| **$Y_f$ Seguidor** | kWh/kWp/año | 1.982,2 | 995,6 – 2.167,5 | `02_potencial_fotovoltaico_multianual/cordoba_yf_tracker_anual_medio_2020_2025_2km_cog.tif` |
-| **CF Fijo** | % | 18,77% | 9,94% – 20,46% | `02_potencial_fotovoltaico_multianual/cordoba_cf_fijo_anual_medio_2020_2025_2km_cog.tif` |
-| **CF Seguidor** | % | 22,63% | 11,37% – 24,74% | `02_potencial_fotovoltaico_multianual/cordoba_cf_tracker_anual_medio_2020_2025_2km_cog.tif` |
-| **Ganancia Seguidor** | % | +20,51% | 14,38% – 23,36% | `02_potencial_fotovoltaico_multianual/cordoba_ganancia_tracker_anual_medio_2020_2025_2km_cog.tif` |
-| **CV Interanual** | % | 2,14% | 0,47% – 16,99% | `05_variabilidad_y_convergencia/cordoba_cv_interanual_2020_2025_2km_cog.tif` |
+| **GHI Anual** | kWh/m²/año | 1788.4 | 1178.1 – 1962.9 | `01_recurso_solar_multianual/cordoba_ghi_anual_medio_2020_2025_2km_cog.tif` |
+| **DNI Anual** | kWh/m²/año | 1707.3 | 428.2 – 2038.2 | `01_recurso_solar_multianual/cordoba_dni_anual_medio_2020_2025_2km_cog.tif` |
+| **DHI Anual** | kWh/m²/año | 665.1 | 616.5 – 935.9 | `01_recurso_solar_multianual/cordoba_dhi_anual_medio_2020_2025_2km_cog.tif` |
+| **HSP Diaria** | HSP/día | 4.90 | 3.23 – 5.37 | `01_recurso_solar_multianual/cordoba_psh_anual_medio_2020_2025_2km_cog.tif` |
+| **POA Fijo 30°** | kWh/m²/año | 2006.6 | 1157.7 – 2204.2 | `02_potencial_fotovoltaico_multianual/cordoba_poa_fijo_anual_medio_2020_2025_2km_cog.tif` |
+| **POA Seguidor** | kWh/m²/año | 2263.9 | 1285.3 – 2524.9 | `02_potencial_fotovoltaico_multianual/cordoba_poa_tracker_anual_medio_2020_2025_2km_cog.tif` |
+| **$Y_f$ Fijo** | kWh/kWp/año | 1636.0 | 961.9 – 1791.3 | `02_potencial_fotovoltaico_multianual/cordoba_yf_fijo_anual_medio_2020_2025_2km_cog.tif` |
+| **$Y_f$ Seguidor** | kWh/kWp/año | 1832.5 | 1061.5 – 2035.1 | `02_potencial_fotovoltaico_multianual/cordoba_yf_tracker_anual_medio_2020_2025_2km_cog.tif` |
+| **CF Fijo** | % | 18.66% | 10.97% – 20.43% | `02_potencial_fotovoltaico_multianual/cordoba_cf_fijo_anual_medio_2020_2025_2km_cog.tif` |
+| **CF Seguidor** | % | 20.90% | 12.11% – 23.22% | `02_potencial_fotovoltaico_multianual/cordoba_cf_tracker_anual_medio_2020_2025_2km_cog.tif` |
+| **Ganancia Seguidor** | % | 11.99% | 7.75% – 15.28% | `02_potencial_fotovoltaico_multianual/cordoba_ganancia_tracker_anual_medio_2020_2025_2km_cog.tif` |
+| **CV Interanual** | % | 2.32% | 0.34% – 12.30% | `05_variabilidad_y_convergencia/cordoba_cv_interanual_2020_2025_2km_cog.tif` |
 
 ## Uso en Software SIG (QGIS, ArcGIS, Python, R)
 Todos los archivos son rásters georreferenciados estándar EPSG:4326. Pueden arrastrarse directamente a la vista de QGIS o ArcGIS. Debido a las pirámides COG internas, el renderizado es instantáneo incluso con zoom interactivo.

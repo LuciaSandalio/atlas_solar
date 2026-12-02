@@ -1,0 +1,34 @@
+category,metric,unit,antes_mean,despues_mean,delta_mean,delta_pct,delta_p10,delta_median,delta_p90
+climatologia_6y,GHI Anual Medio (2020-2025),kWh/m²/año,1889.29,1788.39,-100.9,-5.34,-154.83,-84.98,-67.23
+climatologia_6y,DNI Anual Medio (2020-2025),kWh/m²/año,1985.22,1707.3,-277.92,-14.0,-432.16,-234.87,-187.23
+climatologia_6y,DHI Anual Medio (2020-2025),kWh/m²/año,604.87,665.15,60.28,9.97,45.13,54.79,85.3
+climatologia_6y,POA Fijo 30° (2020-2025),kWh/m²/año,2016.63,2006.59,-10.04,-0.5,-78.31,8.93,32.73
+climatologia_6y,POA Seguidor 1-Eje (2020-2025),kWh/m²/año,2461.58,2263.94,-197.65,-8.03,-310.04,-165.58,-127.39
+climatologia_6y,Rendimiento Fijo Yf (2020-2025),kWh/kWp/año,1644.66,1636.0,-8.66,-0.53,-61.91,6.41,24.37
+climatologia_6y,Rendimiento Seguidor Yf (2020-2025),kWh/kWp/año,1982.21,1832.49,-149.72,-7.55,-234.74,-124.66,-97.07
+climatologia_6y,CV Interanual GHI (2020-2025),%,2.14,2.32,0.17,8.11,-0.06,0.19,0.42
+region,R0 Sierras Altas — GHI,kWh/año,1898.61,1726.86,-171.75,-9.05,-244.07,-158.1,-120.13
+region,R0 Sierras Altas — DNI,kWh/año,2030.82,1570.05,-460.78,-22.69,-621.33,-424.14,-335.49
+region,R0 Sierras Altas — Yf_Tracker,kWh/año,1999.64,1742.11,-257.53,-12.88,-354.0,-234.93,-184.27
+region,R1 Transicion/Piedemonte — GHI,kWh/año,1922.93,1810.6,-112.33,-5.84,-157.64,-107.76,-78.39
+region,R1 Transicion/Piedemonte — DNI,kWh/año,2033.08,1717.34,-315.74,-15.53,-439.39,-296.55,-228.94
+region,R1 Transicion/Piedemonte — Yf_Tracker,kWh/año,2020.13,1848.29,-171.85,-8.51,-238.78,-161.74,-121.42
+region,R2 Llanura Pampeana — GHI,kWh/año,1863.81,1786.47,-77.34,-4.15,-93.19,-74.77,-64.97
+region,R2 Llanura Pampeana — DNI,kWh/año,1941.85,1730.51,-211.35,-10.88,-254.74,-201.86,-181.8
+region,R2 Llanura Pampeana — Yf_Tracker,kWh/año,1951.95,1841.38,-110.58,-5.66,-134.54,-105.84,-94.08
+ciclo_mensual_ghi,Enero,kWh/m²/mes,227.94,211.86,-16.08,-7.06,-23.05,-17.7,-8.14
+ciclo_mensual_ghi,Febrero,kWh/m²/mes,190.05,178.99,-11.06,-5.82,-14.61,-10.96,-8.13
+ciclo_mensual_ghi,Marzo,kWh/m²/mes,162.71,151.95,-10.76,-6.61,-12.58,-10.42,-8.98
+ciclo_mensual_ghi,Abril,kWh/m²/mes,127.36,117.77,-9.59,-7.53,-13.91,-8.56,-6.89
+ciclo_mensual_ghi,Mayo,kWh/m²/mes,101.42,95.92,-5.5,-5.42,-12.76,-3.75,-2.0
+ciclo_mensual_ghi,Junio,kWh/m²/mes,82.76,77.51,-5.26,-6.35,-9.08,-4.6,-2.61
+ciclo_mensual_ghi,Julio,kWh/m²/mes,93.78,87.47,-6.31,-6.72,-10.57,-5.3,-4.22
+ciclo_mensual_ghi,Agosto,kWh/m²/mes,128.53,117.95,-10.58,-8.23,-16.66,-9.4,-7.91
+ciclo_mensual_ghi,Septiembre,kWh/m²/mes,155.02,149.49,-5.53,-3.57,-12.63,-4.44,0.04
+ciclo_mensual_ghi,Octubre,kWh/m²/mes,190.33,182.15,-8.18,-4.3,-20.25,-6.71,1.68
+ciclo_mensual_ghi,Noviembre,kWh/m²/mes,202.99,196.42,-6.58,-3.24,-14.62,-5.41,-0.1
+ciclo_mensual_ghi,Diciembre,kWh/m²/mes,226.41,220.92,-5.49,-2.42,-13.43,-3.12,-0.55
+atlas_2026,2026 GHI Acumulado (328d),kWh/m²,1406.446,1411.447,5.001,0.36,,,
+atlas_2026,2026 GHI Diario Medio,kWh/m²/d,4.288,4.303,0.015,0.36,,,
+atlas_2026,2026 DNI Diario Medio,kWh/m²/d,3.843,3.889,0.046,1.2,,,
+atlas_2026,2026 Yf Tracker Diario,kWh/kWp/d,4.34,4.367,0.027,0.63,,,

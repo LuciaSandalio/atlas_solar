@@ -35,7 +35,7 @@ def native_features(raw, coefficients, grid):
     if not np.allclose(data[['lat', 'lon']].to_numpy(), coordinates.to_numpy(), atol=5e-6, rtol=0):
         raise ValueError('Native cell IDs/coordinates do not match the canonical grid.')
     finite = np.isfinite(data[required]).all(axis=1)
-    finite &= data.reflectance.between(0, 1.2 + 1e-6)
+    finite &= data.reflectance.between(0, 5.0)
     finite &= data.zenith_deg.between(0, 180) & data.azimuth_deg.between(0, 360)
     data.loc[~finite, required] = np.nan
     data['hour'] = data.timestamp.dt.floor('h')

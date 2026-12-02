@@ -13,12 +13,13 @@ import pandas as pd
 from pathlib import Path
 
 # Paths
-META_FILE = Path("data/raw/aws/resumen_estaciones_sol_todas.csv")
-CALIBRATED_IN = Path("data/processed/stations/davis_calibrated_hourly.parquet")
-PARAMS_IN = Path("data/processed/stations/davis_calibration_params.json")
+ROOT_DIR = Path(__file__).resolve().parents[1]
+META_FILE = ROOT_DIR / "data/raw/aws/resumen_estaciones_sol_todas.csv"
+CALIBRATED_IN = ROOT_DIR / "data/processed/stations/davis_calibrated_hourly.parquet"
+PARAMS_IN = ROOT_DIR / "data/processed/stations/davis_calibration_params.json"
 
-CALIBRATED_OUT = Path("data/processed/stations/davis_calibrated_hourly_final.parquet")
-PARAMS_OUT = Path("data/processed/stations/davis_calibration_params_final.json")
+CALIBRATED_OUT = ROOT_DIR / "data/processed/stations/davis_calibrated_hourly_final.parquet"
+PARAMS_OUT = ROOT_DIR / "data/processed/stations/davis_calibration_params_final.json"
 
 def main():
     print("🚀 Consolidando base de datos final del Atlas Solar de Córdoba...")

@@ -18,9 +18,21 @@ data/goes/
 data/.tmp_download/
 data/processed/
 data/processed_2km/
+data/processed_2km_v2/
 data/ready/*
 !data/ready/maps_geotiff/
 data/ready/maps_geotiff/00_archivo_historico_previo/
+!data/ready/atlas_2026_kappa0/
+data/ready/atlas_2026_kappa0/*
+!data/ready/atlas_2026_kappa0/summary_2026.json
+!data/ready/atlas_2026_kappa0/maps/
+!data/ready/b0_model/
+data/ready/b0_model/*
+!data/ready/b0_model/B0_params_kappa0_brf.json
+!data/ready/atlas_candidate_kappa0_brf/
+data/ready/atlas_candidate_kappa0_brf/*
+!data/ready/atlas_candidate_kappa0_brf/contract.json
+!data/ready/atlas_candidate_kappa0_brf/metrics.csv
 data/archive_5km/
 data/.cache_scan/
 data/geometry/*.parquet
@@ -37,6 +49,7 @@ data/**/*.nc
 !data/ready/maps_geotiff/04_*/**/*.tif
 !data/ready/maps_geotiff/05_*/**/*.tif
 !data/ready/maps_geotiff/06_*/**/*.tif
+!data/ready/atlas_2026_kappa0/maps/*.tif
 *.gpkg
 
 # Salidas regenerables del visor (scripts/prepare_viewer.py)
@@ -56,6 +69,7 @@ inidce_4.pdf
 *.aux.xml
 docs/
 reportes/
+scratch/
 results/**/*.png
 results/**/*.jpg
 results/**/*.jpeg
@@ -64,6 +78,10 @@ results/*.png
 results/*.jpg
 results/*.jpeg
 results/*.webp
+results/*.xlsx
+results/*_horario.csv
+results/davis_cercanas_marull_2020_2026_por_estacion/
+results/*_pre_fix.*
 *.log
 .DS_Store
 *.zip
